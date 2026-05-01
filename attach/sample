@@ -1,0 +1,139 @@
+{
+  "gia_pha": {
+    "level_01": {
+      "title": "Cụ ông / Cụ bà",
+      "name": "Nguyễn Văn Đại",
+      "spouse": "Cao Thị Châu",
+      "children": [
+        {
+          "level": "02",
+          "name": "Nguyễn Văn Lạc",
+          "spouse": "Nguyễn Thị Tình",
+          "children": [
+            {
+              "level": "03",
+              "name": "Nguyễn Văn Hưởng",
+              "spouse": "Nguyễn Thị Thủy"
+            },
+            {
+              "level": "03",
+              "name": "Nguyễn Văn Hải",
+              "spouse": "Nguyễn Thị Xa",
+              "children": [
+                { "level": "04", "name": "Nguyễn Thị Thúy" },
+                { "level": "04", "name": "Nguyễn Văn Lâm", "spouse": "Đoàn Thị Vân" },
+                { "level": "04", "name": "Nguyễn Thị Lan" },
+                { "level": "04", "name": "Nguyễn Thị Oanh" },
+                { "level": "04", "name": "Nguyễn Văn Lân", "spouse": "Nguyễn Thị Yêu" },
+                { "level": "04", "name": "Nguyễn Thị Sâm" },
+                { "level": "04", "name": "Nguyễn Thị Yến" },
+                { "level": "04", "name": "Nguyễn Thị Điển" }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "02",
+          "name": "Nguyễn Văn Ngô",
+          "spouse": "Nguyễn Thị Linh",
+          "children": [
+            {
+              "level": "03",
+              "name": "Nguyễn Thị Đình"
+            },
+            {
+              "level": "03",
+              "name": "Nguyễn Thị Yên"
+            },
+            {
+              "level": "03",
+              "name": "Nguyễn Văn Thuật",
+              "children": [
+                { "level": "04", "name": "Nguyễn Văn Tuyến", "spouse": "Nguyễn Thị Oanh" },
+                { "level": "04", "name": "Nguyễn Văn Hậu", "spouse": "Nguyễn Thị Châm" },
+                { "level": "04", "name": "Nguyễn Văn Đức", "spouse": "Nguyễn Thị Vân" },
+                { "level": "04", "name": "Nguyễn Thị Xuyến" },
+                { "level": "04", "name": "Nguyễn Văn Quyến", "spouse": "Nguyễn Thị Loan" },
+                { "level": "04", "name": "Nguyễn Văn Quyền", "spouse": "Lâm Thị Minh" },
+                { "level": "04", "name": "Nguyễn Văn Tuyến", "spouse": "Lê Thị Lý" },
+                { "level": "04", "name": "Nguyễn Văn Lai", "spouse": "Nguyễn Thị Oanh" }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "02",
+          "name": "Nguyễn Văn Thả",
+          "spouse": "Nguyễn Thị Tuyến",
+          "children": [
+            {
+              "level": "03",
+              "name": "Nguyễn Thị Vân"
+            },
+            {
+              "level": "03",
+              "name": "Nguyễn Văn Thuấn",
+              "spouse": "Nguyễn Thị Phúc",
+              "children": [
+                { "level": "04", "name": "Nguyễn Thị Quỳnh" },
+                { "level": "04", "name": "Nguyễn Văn Diện" },
+                { "level": "04", "name": "Nguyễn Văn Triệu" },
+                { "level": "04", "name": "Nguyễn Văn Khang" }
+              ]
+            },
+            {
+              "level": "03",
+              "name": "Nguyễn Văn Vĩ",
+              "spouse": "Nguyễn Thị Hưng"
+            },
+            {
+              "level": "03",
+              "name": "Nguyễn Văn Viễn",
+              "spouse": "Nguyễn Thị Hương",
+              "children": [
+                { "level": "04", "name": "Nguyễn Văn Hà", "spouse": "Nguyễn Thị Thủy" },
+                { "level": "04", "name": "Nguyễn Thị Nội" },
+                { "level": "04", "name": "Nguyễn Văn Bình", "spouse": "Lê Thị Hương" },
+                { "level": "04", "name": "Nguyễn Văn Minh", "spouse": "Nguyễn Thị Mai Hương" },
+                { "level": "04", "name": "Nguyễn Văn Việt", "spouse": "Lê Thị Nhàn" },
+                { "level": "04", "name": "Nguyễn Thị Huyền" }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "02",
+          "name": "Nguyễn Văn Khoa",
+          "spouse": "Nguyễn Thị Nga",
+          "children": [
+            {
+              "level": "03",
+              "name": "Nguyễn Văn Đạo",
+              "spouse": "Phạm Thị Hương"
+            },
+            {
+              "level": "03",
+              "name": "Nguyễn Thị Lý"
+            },
+            {
+              "level": "03",
+              "name": "Nguyễn Văn Quý",
+              "spouse": "Cao Thị Oanh",
+              "children": [
+                { "level": "04", "name": "Nguyễn Văn Chung", "spouse": "Trần Thị Bích Ngọc" },
+                { "level": "04", "name": "Nguyễn Thị Hạnh" },
+                { "level": "04", "name": "Nguyễn Thị Hồng" },
+                { "level": "04", "name": "Nguyễn Văn Thanh" },
+                { "level": "04", "name": "Nguyễn Thị Hà" },
+                { "level": "04", "name": "Nguyễn Văn Chung" },
+                { "level": "04", "name": "Nguyễn Luật" },
+                { "level": "04", "name": "Nguyễn Thị Ngọc Anh" },
+                { "level": "04", "name": "Nguyễn Đăng Khôi" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

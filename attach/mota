@@ -1,0 +1,74 @@
+TỔNG HỢP TÍNH NĂNG HỆ THỐNG GENTREE
+Dưới đây là danh sách đầy đủ tất cả các tính năng của hệ thống Quản lý và Kết xuất Gia phả (GenTree) từ lớn đến nhỏ, được tổng hợp lại từ lúc bắt đầu dự án tới nay, tập trung hoàn toàn vào chức năng và logic, bỏ qua các yếu tố về mặt thẩm mỹ/giao diện:
+1. Quản trị Dữ liệu Đa Dòng Họ (Multiple Trees Management)
+•	Tạo mới gia phả: Hỗ trợ tạo không giới hạn các bộ hồ sơ gia phả khác nhau độc lập.
+•	Chuyển đổi (Switch): Chuyển đổi qua lại giữa các gia phả dễ dàng mà không phải tải lại trang.
+•	Xóa gia phả: Xóa bỏ hoàn toàn một bộ dữ liệu gia phả (có cảnh báo an toàn).
+•	Lưu trữ cục bộ (Local Persistence): Toàn bộ dữ liệu được lưu trữ an toàn trong trình duyệt (localStorage) theo thời gian thực (real-time sync với Zustand), không mất dữ liệu khi F5 hay đóng tab, ngoài ra cũng lưu trữ 1 bản trên Firebase
+2. Quản lý Siêu Dữ Liệu (Metadata)
+•	Thiết lập thông tin chung: Cho phép cập nhật tên gia phả (VD: tộc Phạm Văn), tiêu đề phụ, nguồn gốc dòng họ, tác giả, và ghi chú mô tả chung.
+3. Hệ thống Template & Đồ họa (Template & Render Engine)
+•	Hệ thống kết xuất thuật toán (Layout Engine): Tự động tính toán tọa độ lưới (X, Y) cho tất cả các thành viên để vẽ thành phả đồ truyền thống (Top-Down).
+•	Thuật toán rẽ nhánh thông minh: Tự động nhóm các người vợ/chồng cạnh nhau, sau đó mới rẽ nhánh xuống dưới cho các con chung. Tránh đè chéo đường nối.
+•	Cơ chế Overlay & Background SVG: Xử lý việc chèn background SVG template đồ hoạ vector (VD: mẫu từ Corel Draw) ở lớp dưới và lớp tương tác logic ở lớp trên. Hỗ trợ hiển thị ảnh bitmap nhúng trong SVG một cách native.
+•	Quản lý Thư viện Template:
+•	Khởi tạo với các mẫu template có sẵn (built-in templates).
+•	Chọn và áp dụng template lên working space bằng menu Dropdown chọn nhanh.
+•	Tự động nhận diện và sinh hình thu nhỏ (thumbnail) để xem trước phả đồ.
+•	Tự tạo Template từ SVG (SVG Importer):
+•	Cho phép người dùng upload file .svg bất kỳ lên hệ thống để làm mẫu nền phả đồ mới.
+•	Xem trước (preview) bản vẽ SVG.
+•	Thiết lập thuộc tính vị trí động (Dynamic Tree Bounds) thông qua tỷ lệ phần trăm lề (Top, Bottom, Left, Right) để thuật toán biết nên chèn cây gia phả vào khoảng trống nào trong bức ảnh.
+•	Lưu template tùy chỉnh vào bộ nhớ cục bộ mà không cần phụ thuộc máy chủ.
+4. Các thao tác trong Vùng Làm Việc (Workspace/Canvas)
+•	Công cụ Di chuyển & Thu phóng (Corel Draw Style):
+•	Zoom: Lăn nút cuộn chuột (Scroll wheel) để thu phóng, vị trí phóng to lấy tâm là tọa độ của con trỏ chuột.
+•	Pan: Giữ phím Alt và kéo chuột (Drag) để di chuyển không gian vẽ xung quanh.
+•	Reset: Nhấp đúp chuột trái (Double-click) vào nền trống để đưa không gian vẽ về kích thước và tọa độ ban đầu (100%).
+•	Tương tác trực tiếp trên Thành Viên (Node Quick-Actions):
+•	Di chuột (hover) vào bất kỳ hộp tên nào để hiển thị các nút thao tác nhanh trên node đó.
+•	Thêm nhánh trực tiếp: Nút [+ Con], Nút [+ V/C] (Vợ/Chồng).
+•	Chỉnh sửa nhanh: Nút [✎] (Sửa).
+•	Hành động xem chi tiết (Person Detail Popup): Bấm chọn vào tên bất kỳ để mở thẻ tóm tắt quan hệ gia đình (cha mẹ, vợ chồng, con cái). Thẻ này cho phép bấm vào các tên liên quan để nhảy cóc đi đến thành viên khác trong cây.
+5. Quản lý Dữ liệu Thành Viên (CRUD Logic)
+•	Thêm/Sửa/Xóa thành viên: Hỗ trợ đầy đủ logic tạo thành viên, chỉnh sửa, xóa (và tự động xóa liên kết con/cha).
+•	Cấu trúc Quan hệ (Relationship Links): Hệ thống duy trì mạng lưới cây liên kết bằng UUID.
+•	Form Nhập liệu 4 Phần Toàn Diện (Person Modal):
+•	Tab Cơ Bản: Họ tên đầy đủ, bí danh/tên gọi thường, giới tính (Nam/Nữ/Không rõ), tình trạng sống/đã mất, đời thứ (tự động điền), chi nhánh (VD: trưởng nam). Tự động chặn nhập ngày mất nếu trạng thái là "Còn sống".
+•	Tab Chi Tiết: Ngày sinh, nơi sinh, nghề nghiệp, học vấn, tôn giáo. Nếu đã mất thì mở thêm các trường: Nơi an táng, tên thụy/pháp danh.
+•	Tab Quan Hệ: Hiển thị cha mẹ, quản lý nhiều vợ/chồng (có thể thiết lập là vợ cả/vợ lẽ/đã ly hôn), danh sách con cái.
+•	Tab Ghi Chú: Khung soạn thảo văn bản cho các thành tựu hoặc mô tả đặc biệt.
+6. Chức năng quản lý hồ sơ gia phả, các thành viên trong gia phả
+•	Thống kê tổng quan: Đếm tổng số lượng thành viên, số lượng người còn sống, và số lượng đời (thế hệ) cao nhất trong dòng họ.
+•	Tìm kiếm (Search filter): Lọc tìm thành viên theo cả Tên thật, Tên bí danh, hoặc theo Nghề nghiệp.
+•	Danh sách Hiển thị dạng Cây: Các thành viên được sắp xếp phân cấp theo từng đời và quan hệ cha/con. Tự động đánh dấu vợ/chồng với các icon riêng biệt.
+•	Thao tác nhanh trên Danh sách: Hover chuột vào một thành viên trên danh sách để bấm các nút Sửa, hoặc click để chọn và xem popup chi tiết.
+7. Import/Export Hệ thống (Lưu trữ và Xuất bản)
+•	Tải tệp JSON (Export Data): Backup toàn bộ cơ sở dữ liệu của một bộ gia phả ra file .json để lưu trữ ngoại tuyến.
+•	Khôi phục từ tệp JSON (Import Data): Đọc file .json để khôi phục lại cấu trúc logic của dòng họ. (Có xử lý đọc nội dung file cục bộ qua blob URL).
+•	Xuất Vector (Export SVG): Kết xuất (render) toàn bộ logic HTML/CSS/DOM trên màn hình lại thành mã nguồn chuẩn <svg> thành file để tải xuống. Đảm bảo file đem ra các nhà in ấn công nghiệp phóng to không bao giờ bị vỡ nét.
+•	Xóa toàn bộ (Reset): Xóa trắng toàn bộ thành viên trong dòng họ về trạng thái ban đầu.
+
+firebase config
+
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyBGANxnAvEsH-GQC1dHMTNCNClD2gm_0KY",
+  authDomain: "gentree-d1356.firebaseapp.com",
+  projectId: "gentree-d1356",
+  storageBucket: "gentree-d1356.firebasestorage.app",
+  messagingSenderId: "127900541647",
+  appId: "1:127900541647:web:945850d50a2b25ec13cdba",
+  measurementId: "G-0FZ91WMQWE"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);

@@ -1,65 +1,82 @@
-import Image from "next/image";
+'use client';
+import Sidebar from './components/Sidebar';
+import Toolbar from './components/Toolbar';
+import Canvas from './components/Canvas';
+import PersonModal from './components/PersonModal';
+import PersonDetail from './components/PersonDetail';
+import MetadataModal from './components/MetadataModal';
+import MemberList from './components/MemberList';
+import TemplateManager from './components/TemplateManager';
+import { useStore } from './lib/store';
+import { useState, useEffect } from 'react';
 
 export default function Home() {
+  const { getActiveTree } = useStore();
+  const [mounted, setMounted] = useState(false);
+
+  // Prevent hydration mismatch with localStorage
+  useEffect(() => {
+    setMounted(true);
+
+    // Auto-inject sample tree
+    const state = useStore.getState();
+    const SAMPLE_ID = '8d421927-b330-4540-b94c-9997cde23378';
+    const hasSample = state.trees.some(t => t.id === SAMPLE_ID || t.name === 'Gia phả Nguyễn Văn Đại');
+    
+    if (!hasSample) {
+      fetch('/sample_export.json').then(r => r.json()).then(tree => {
+        useStore.setState(s => {
+          if (s.trees.some(t => t.id === tree.id || t.name === 'Gia phả Nguyễn Văn Đại')) return s;
+          tree.name = 'Gia phả Nguyễn Văn Đại'; // Fix name if needed
+          return {
+            trees: [...s.trees, tree],
+            activeTreeId: tree.id,
+          };
+        });
+      }).catch(console.error);
+    } else {
+      // Cleanup duplicate IDs if they exist
+      useStore.setState(s => {
+        const uniqueTrees = s.trees.filter((t, index, self) => 
+          index === self.findIndex((inner) => inner.id === t.id)
+        );
+        if (uniqueTrees.length !== s.trees.length) {
+          return { trees: uniqueTrees };
+        }
+        return s;
+      });
+    }
+  }, []);
+  if (!mounted) {
+    return (
+      <div style={{
+        height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center',
+        background: 'var(--background)',
+      }}>
+        <div style={{ textAlign: 'center' }}>
+          <div style={{ fontSize: 48, marginBottom: 12 }}>🌳</div>
+          <div style={{ fontSize: 14, color: 'var(--text-tertiary)' }}>Đang tải GenTree...</div>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div style={{ display: 'flex', height: '100vh', overflow: 'hidden' }}>
+      <Sidebar />
+      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+        <Toolbar />
+        <div style={{ flex: 1, display: 'flex', position: 'relative', overflow: 'hidden' }}>
+          <Canvas />
+          <MemberList />
+          <PersonDetail />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </div>
+
+      {/* Modals */}
+      <PersonModal />
+      <MetadataModal />
+      <TemplateManager />
     </div>
   );
 }
